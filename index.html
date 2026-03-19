@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RBMDES — Medical Diagnostic Expert System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="6" fill="white" fill-opacity="0.15"/>
+            <path d="M14 5v18M5 14h18" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">RBMDES</span>
+          <span class="brand-sub">Rule-Based Medical Diagnostic Expert System</span>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="meta-pill">
+          <span class="pulse-dot"></span>
+          System Online
+        </div>
+        <div class="meta-pill dim">KCA University</div>
+        <div class="meta-pill dim">Expert Systems — CAT 1</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       MAIN
+  ══════════════════════════════════════ -->
+  <div class="page-body">
+
+    <!-- SIDEBAR NAV -->
+    <aside class="sidebar">
+      <nav class="side-nav">
+        <button class="nav-item active" data-tab="tab-patient" onclick="switchTab(this)">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Patient Info</span>
+        </button>
+        <button class="nav-item" data-tab="tab-diagnose" onclick="switchTab(this)">
+          <span class="nav-icon">🩺</span>
+          <span class="nav-label">Diagnose</span>
+        </button>
+        <button class="nav-item" data-tab="tab-results" onclick="switchTab(this)">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Results</span>
+          <span class="nav-badge" id="badge-res" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-tab="tab-log" onclick="switchTab(this)">
+          <span class="nav-icon">🔍</span>
+          <span class="nav-label">Inference Log</span>
+        </button>
+        <button class="nav-item" data-tab="tab-kb" onclick="switchTab(this)">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label">Knowledge Base</span>
+        </button>
+        <button class="nav-item" data-tab="tab-tree" onclick="switchTab(this)">
+          <span class="nav-icon">🌳</span>
+          <span class="nav-label">Decision Tree</span>
+        </button>
+      </nav>
+
+      <!-- STATS -->
+      <div class="side-stats">
+        <div class="side-stat">
+          <div class="ss-val" id="st-rules">6</div>
+          <div class="ss-key">Rules</div>
+        </div>
+        <div class="side-stat">
+          <div class="ss-val" id="st-syms">5</div>
+          <div class="ss-key">Symptoms</div>
+        </div>
+        <div class="side-stat">
+          <div class="ss-val" id="st-sel">0</div>
+          <div class="ss-key">Selected</div>
+        </div>
+        <div class="side-stat">
+          <div class="ss-val" id="st-res">0</div>
+          <div class="ss-key">Diagnoses</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <main class="content">
+
+      <!-- ── TAB: PATIENT INFO ── -->
+      <section id="tab-patient" class="tab active">
+        <div class="tab-header">
+          <h2>Patient Information</h2>
+          <p>Enter patient details before running the diagnosis</p>
+        </div>
+
+        <div class="form-card">
+          <div class="form-row">
+            <div class="field">
+              <label>Full Name <span class="req">*</span></label>
+              <input type="text" id="p-name" placeholder="e.g. Jane Wanjiru" />
+            </div>
+            <div class="field">
+              <label>Patient ID</label>
+              <input type="text" id="p-id" placeholder="e.g. KCA-2024-001" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Age</label>
+              <input type="number" id="p-age" placeholder="e.g. 34" min="0" max="120" />
+            </div>
+            <div class="field">
+              <label>Gender</label>
+              <select id="p-gender">
+                <option value="">— Select —</option>
+                <option>Male</option><option>Female</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Weight (kg)</label>
+              <input type="number" id="p-weight" placeholder="e.g. 68" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Blood Type</label>
+              <select id="p-blood">
+                <option value="">— Select —</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+                <option>Unknown</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Known Allergies</label>
+              <input type="text" id="p-allergies" placeholder="e.g. Penicillin, None" />
+            </div>
+            <div class="field">
+              <label>Date of Visit</label>
+              <input type="date" id="p-date" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field full">
+              <label>Clinical Notes</label>
+              <textarea id="p-notes" rows="3" placeholder="Optional: additional clinical observations..."></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="switchTabById('tab-diagnose')">
+              Continue to Diagnosis →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TAB: DIAGNOSE ── -->
+      <section id="tab-diagnose" class="tab">
+        <div class="tab-header">
+          <h2>Symptom Assessment</h2>
+          <p>Select all symptoms the patient is presenting. The inference engine will apply production rules.</p>
+        </div>
+
+        <!-- Inference method -->
+        <div class="method-row">
+          <div class="method-label">Inference Method:</div>
+          <button class="method-btn active" id="btn-fwd" onclick="setChain('forward')">
+            <span class="method-icon">▶</span>
+            Forward Chaining
+            <small>Facts → Conclusion</small>
+          </button>
+          <button class="method-btn" id="btn-bwd" onclick="setChain('backward')">
+            <span class="method-icon">◀</span>
+            Backward Chaining
+            <small>Hypothesis → Verify</small>
+          </button>
+        </div>
+
+        <!-- Symptom checklist -->
+        <div class="section-title">Patient Symptoms</div>
+        <div class="symptom-list" id="symptom-list"></div>
+
+        <!-- Active tags -->
+        <div class="section-title" style="margin-top:20px">Active Symptoms</div>
+        <div class="active-tags" id="active-tags">
+          <span class="no-tags">No symptoms selected yet</span>
+        </div>
+
+        <div class="form-actions" style="margin-top:24px">
+          <button class="btn-primary" id="btn-diagnose" onclick="runDiagnosis()" disabled>
+            ⚡ Run Diagnosis
+          </button>
+          <button class="btn-ghost" onclick="clearAll()">↺ Clear</button>
+        </div>
+      </section>
+
+      <!-- ── TAB: RESULTS ── -->
+      <section id="tab-results" class="tab">
+        <div class="tab-header">
+          <h2>Diagnostic Results <span class="count-badge" id="res-count"></span></h2>
+          <p>Results are produced by the inference engine and ranked by confidence</p>
+        </div>
+        <div id="results-area">
+          <div class="empty-state">
+            <div class="empty-icon">🔬</div>
+            <p>Run the diagnosis engine to see results here</p>
+          </div>
+        </div>
+        <div class="form-actions" style="margin-top:16px" id="result-actions" style="display:none">
+          <button class="btn-export" id="btn-export" onclick="exportReport()" disabled>
+            ⬇ Export Report
+          </button>
+          <button class="btn-ghost" onclick="fullReset()">↺ New Session</button>
+        </div>
+      </section>
+
+      <!-- ── TAB: INFERENCE LOG ── -->
+      <section id="tab-log" class="tab">
+        <div class="tab-header">
+          <h2>Inference Engine Log</h2>
+          <p>Step-by-step trace of how the inference engine evaluated each rule</p>
+        </div>
+        <div id="log-area">
+          <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <p>No inference log yet — run a diagnosis first</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TAB: KNOWLEDGE BASE ── -->
+      <section id="tab-kb" class="tab">
+        <div class="tab-header">
+          <h2>Knowledge Base</h2>
+          <p>All 6 IF-THEN production rules stored in the knowledge base</p>
+        </div>
+        <div class="kb-grid" id="kb-grid"></div>
+      </section>
+
+      <!-- ── TAB: DECISION TREE ── -->
+      <section id="tab-tree" class="tab">
+        <div class="tab-header">
+          <h2>Decision Tree</h2>
+          <p>Visual representation of the diagnostic reasoning path used by the inference engine</p>
+        </div>
+        <div class="tree-box" id="tree-box"></div>
+        <div class="tree-legend">
+          <div class="leg-item"><span class="leg-dot question"></span> Decision Node</div>
+          <div class="leg-item"><span class="leg-dot outcome-high"></span> High Severity</div>
+          <div class="leg-item"><span class="leg-dot outcome-med"></span> Moderate / Inconclusive</div>
+          <div class="leg-item"><span class="leg-dot outcome-ok"></span> Healthy</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <span>RBMDES v3.0 &nbsp;·&nbsp; KCA University &nbsp;·&nbsp; Expert Systems CAT 1</span>
+    <span>For clinical decision support only — not a substitute for professional medical diagnosis</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
